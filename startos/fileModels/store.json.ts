@@ -9,18 +9,24 @@ import { sdk } from '../sdk'
 // of the box with no first-run setup.
 const shape = z.looseObject({
   downloadDestination: z
-    .enum(['local', 'nextexplorer', 'filebrowser'])
+    .enum(['local', 'nextexplorer', 'filebrowser', 'volume'])
     .catch('local'),
   // Subfolder inside NextExplorer's volume, starting with one of its locations.
   nextexplorerSubpath: z.string().catch('Files/metube'),
   // Subfolder inside FileBrowser Quantum's volume to save into (ignored when local).
   filebrowserSubpath: z.string().catch('metube'),
+  // The shared volume downloads are saved to, by its stable id — a volume's
+  // name can be edited — and the subfolder inside it.
+  sharedVolumeId: z.string().optional().catch(undefined),
+  sharedVolumeSubpath: z.string().catch('metube'),
   // Password for the StartOS reverse-proxy basic-auth gate on the web UI. MeTube
   // ships no auth of its own, so without this the UI is unprotected — a critical
   // task blocks startup until it is set, and interfaces.ts reads it reactively to
   // apply the gate. Set/rotated via the "Set Web UI Password" action.
   uiPassword: z.string().optional().catch(undefined),
 })
+
+export const defaultStore = shape.parse({})
 
 export const storeJson = FileHelper.json(
   { base: sdk.volumes.main, subpath: './store.json' },

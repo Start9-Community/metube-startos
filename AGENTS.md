@@ -38,3 +38,5 @@ verified, tried, and decided belongs in the commit message and the PR body.
 - **Keep `PUID`/`PGID` at 1000** — NextExplorer and FileBrowser serve their `data` volumes as that uid.
 - **Keep `STATE_DIR` on `/config`** — the image default puts the queue and history under the downloads directory, off the backup.
 - **Keep `runAsInit: true`** — without the image's init as PID 1, yt-dlp and ffmpeg orphans are never reaped.
+- **Store a shared volume's id, never its name, and keep `sharedVolumePath` at `/mnt/volumes/<name>`** — a user can rename a volume, and the path is the one qBittorrent and the \*arr packages use for the same volume.
+- **Keep `CHOWN_DIRS` off for a shared volume** — the entrypoint would recursively change ownership on user storage.

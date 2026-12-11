@@ -13,13 +13,13 @@ const dict = {
 
   // actions/downloadDestination.ts
   'Download Destination': 6,
-  "Where MeTube saves new downloads. Files already downloaded stay where they are.\n- Local storage: kept in MeTube's own storage.\n- NextExplorer: saved into a folder in NextExplorer, where you can browse, download and manage them.\n- FileBrowser Quantum: saved into a folder in FileBrowser Quantum, where you can browse, download and manage them.": 7,
+  "Where MeTube saves new downloads. Files already downloaded stay where they are.\n- Local storage: kept in MeTube's own storage.\n- Shared volume: saved into a folder on a StartOS shared volume, where other services and devices with access to it can use them.\n- NextExplorer: saved into a folder in NextExplorer, where you can browse, download and manage them.\n- FileBrowser Quantum: saved into a folder in FileBrowser Quantum, where you can browse, download and manage them.": 7,
   'Local storage': 8,
   'FileBrowser Quantum': 9,
   'FileBrowser Quantum Subfolder': 10,
   'Folder inside FileBrowser Quantum where downloads are saved. Created automatically; FileBrowser Quantum must be installed.': 11,
   'Select Download Destination': 12,
-  'Choose where MeTube saves downloads — locally, or into NextExplorer or FileBrowser Quantum.': 13,
+  'Choose where MeTube saves downloads — locally, on a shared volume, or into NextExplorer or FileBrowser Quantum.': 13,
 
   // actions/setPassword.ts
   'Set Web UI Password': 14,
@@ -42,6 +42,17 @@ const dict = {
   'The first folder is a NextExplorer location: it cannot start with a dot or a space, end with a space, or be _users, personal, share or volumes': 27,
   'Update NextExplorer to 3.1.0:2 or later first.': 28,
   'Install NextExplorer first.': 29,
+  // Shared volume destination (actions/downloadDestination.ts, main.ts)
+  'Shared volume': 30,
+  'Shared Volume': 31,
+  'The shared volume to save downloads on. Only volumes MeTube has read/write access to can be chosen; give it access under Shared Volumes in StartOS.': 32,
+  'MeTube has no access to a shared volume yet. Give it access under Shared Volumes in StartOS, then run this action again.': 33,
+  'Shared Volume Subfolder': 34,
+  'Folder on the shared volume where downloads are saved. Created automatically.': 35,
+  'MeTube needs read/write access to that shared volume. Change its access under Shared Volumes in StartOS, then run this action again.': 36,
+  'MeTube no longer has access to the shared volume chosen for downloads, so it is not running. Give it access again in StartOS, or run Select Download Destination to choose another place.': 37,
+  'MeTube has read-only access to ${name}, so it is not running. Change the access to read/write in StartOS, or run Select Download Destination to choose another place.': 38,
+  '${name} is not available, so MeTube is not running. It starts once the volume is available again.': 39,
 } as const
 
 /**
