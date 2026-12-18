@@ -15,7 +15,7 @@ export const manifest = setupManifest({
   images: {
     metube: {
       source: {
-        dockerBuild: { buildArgs: { IMAGE: 'alexta69/metube:2026.12.14' } },
+        dockerBuild: { buildArgs: { IMAGE: 'alexta69/metube:2026.12.17' } },
       },
       arch: ['x86_64', 'aarch64'],
     },
